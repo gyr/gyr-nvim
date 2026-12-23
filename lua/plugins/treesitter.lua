@@ -16,7 +16,10 @@ local ts_parsers = {
     "markdown_inline",
     "python",
     "rust",
-    "vim",
+    -- "vim" omitted: openSUSE's neovim loads the system parser
+    -- (/usr/lib64/tree-sitter, via runtime/plugin/tree-sitter-system.lua)
+    -- before ours, and nvim-treesitter's vim queries need the newer grammar.
+    -- Neovim's bundled vim queries match the system parser.
     "xml",
     "yaml",
 }
