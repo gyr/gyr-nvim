@@ -16,8 +16,8 @@ vim.g.clipboard = {
 
 -- Copy file path / selection reference for pasting in to AI chats
 local function copy_ref(opts)
-    --"%" is the current buffer's file name; ":." makes it relative to cwd
-    local path = vim.fn.expand("%:.")
+    -- "%:p" gives the full absolute path, eliminating directory-lookup bugs
+    local path = vim.fn.expand("%:p")
     if path == "" then
         vim.notify("No file path available for current buffer", vim.log.levels.WARN)
         return
